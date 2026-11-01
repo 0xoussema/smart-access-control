@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Access Control Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <div>
+                <h1>Smart Access Control</h1>
+                <p>RFID Security Monitoring Dashboard</p>
+            </div>
+
+            <div class="header-label">
+                ACCESS MANAGEMENT SYSTEM
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- System Status -->
+        <section class="status-card">
+            <div id="status-dot" class="status-dot"></div>
+
+            <div>
+                <span class="status-label">System Status</span>
+                <strong id="system-status">Checking...</strong>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h2>Total Attempts</h2>
+                <p id="total-attempts">0</p>
+            </div>
+
+            <div class="stat-card granted">
+                <h2>Access Granted</h2>
+                <p id="granted-count">0</p>
+            </div>
+
+            <div class="stat-card denied">
+                <h2>Access Denied</h2>
+                <p id="denied-count">0</p>
+            </div>
+
+        </section>
+
+        <!-- RFID Card Management -->
+        <section class="table-card card-management">
+
+            <div class="table-header">
+                <div>
+                    <h2>RFID Card Management</h2>
+                    <p>Manage registered cards and access permissions</p>
+                </div>
+            </div>
+
+            <!-- Register Card Form -->
+            <form id="card-form" class="card-form">
+
+                <input
+                    type="text"
+                    id="card-uid"
+                    placeholder="Card UID (e.g. RFID_006)"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="owner-name"
+                    placeholder="Owner name"
+                    maxlength="100"
+                    required
+                >
+
+                <button type="submit">
+                    Register Card
+                </button>
+
+            </form>
+
+            <p id="card-message"></p>
+
+            <!-- Registered Cards -->
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Card UID</th>
+                            <th>Owner</th>
+                            <th>Authorization</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="cards-table">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Chart -->
+        <section class="chart-card">
+            <h2>Access Statistics</h2>
+
+            <div class="chart-container">
+                <canvas id="accessChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Access History -->
+        <section class="table-card">
+
+            <div class="table-header">
+                <div>
+                    <h2>Access History</h2>
+                    <p>Recent RFID card scan events</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Card UID</th>
+                            <th>Access Status</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="access-table">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Smart Access Control System</p>
+        <p>Node.js • Express • MySQL • JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
