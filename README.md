@@ -1,17 +1,17 @@
 # Smart Access Control System
 
-A web-based RFID access control and security monitoring system built with Node.js, Express, MySQL, and JavaScript.
+A web-based RFID access control and security monitoring system built with **Node.js, Express.js, MySQL, and JavaScript**.
 
-The system simulates RFID card scans, checks authorization against a MySQL database, records access attempts, and provides a real-time monitoring dashboard.
+The project simulates RFID card scans, verifies authorization against a MySQL database, records access attempts, and provides a web dashboard for monitoring access activity.
 
 ## Features
 
 - **RFID Simulation:** Simulates RFID card scans without requiring physical hardware.
 - **Access Authorization:** Grants or denies access based on registered card permissions.
-- **Card Management:** Register RFID cards and manage their authorization status.
+- **Card Management:** Register RFID cards and enable or disable authorization.
 - **Access Logging:** Stores granted and denied access attempts in MySQL.
 - **Monitoring Dashboard:** Displays access statistics, charts, and recent scan history.
-- **Automatic Refresh:** Updates dashboard information periodically.
+- **Automatic Refresh:** Periodically updates dashboard information.
 
 ## Technologies Used
 
@@ -38,6 +38,7 @@ smart-access-control/
 │   └── package.json
 │
 ├── database/
+│   └── smart_access_control.sql
 │
 ├── simulator/
 │   └── simulator.js
@@ -45,34 +46,45 @@ smart-access-control/
 ├── dashboard/
 ├── docs/
 ├── images/
+├── .gitignore
 └── README.md
 ```
 
 ## Database
 
-Database name: `smart_access_control`
+**Database name:** `smart_access_control`
 
-### Tables
+The project uses two main tables:
 
-**rfid_cards**
-- id
-- card_uid
-- owner_name
-- is_authorized
-- created_at
+### 1. rfid_cards
 
-**access_logs**
-- id
-- card_uid
-- access_status
-- access_time
+Stores registered RFID cards and their authorization status.
+
+| Column | Description |
+|---|---|
+| id | Unique card record ID |
+| card_uid | RFID card identifier |
+| owner_name | Card owner's name |
+| is_authorized | Authorization status |
+| created_at | Registration timestamp |
+
+### 2. access_logs
+
+Stores access attempts.
+
+| Column | Description |
+|---|---|
+| id | Unique log ID |
+| card_uid | Scanned RFID card identifier |
+| access_status | GRANTED or DENIED |
+| access_time | Access attempt timestamp |
 
 ## Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/0xoussema/smart-access-control.git
 cd smart-access-control
 ```
 
@@ -83,19 +95,17 @@ cd backend
 npm install
 ```
 
-### 3. Configure MySQL
+### 3. Configure the database
 
-Create a MySQL database named:
+Create the database and tables by importing:
 
-```sql
-CREATE DATABASE smart_access_control;
-```
+`database/smart_access_control.sql`
 
-Create the `rfid_cards` and `access_logs` tables using the SQL scripts in the `database` folder.
+Alternatively, execute the SQL script using your MySQL management tool.
 
-### 4. Configure the database connection
+### 4. Configure the MySQL connection
 
-Update the MySQL credentials in `backend/server.js`:
+Open `backend/server.js` and update the database credentials if necessary:
 
 ```javascript
 const db = mysql.createConnection({
@@ -106,63 +116,62 @@ const db = mysql.createConnection({
 });
 ```
 
-### 5. Start the backend
+### 5. Start the backend server
 
-From the backend folder:
+From the `backend` directory:
 
 ```bash
 node server.js
 ```
 
-The server runs at:
+The server will run at:
 
-```text
-http://localhost:3000
-```
+`http://localhost:3000`
 
 ### 6. Start the RFID simulator
 
-Open another terminal:
+Open another terminal from the project root:
 
 ```bash
 cd simulator
 node simulator.js
 ```
 
+The simulator will periodically generate RFID scans and send them to the backend.
+
 ### 7. Open the dashboard
 
 Visit:
 
-```text
-http://localhost:3000
-```
+[http://localhost:3000](http://localhost:3000)
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
+| GET | `/` | Check server status |
 | GET | `/api/cards` | Retrieve registered cards |
 | POST | `/api/cards` | Register a new card |
 | PATCH | `/api/cards/:card_uid` | Update card authorization |
 | POST | `/api/access` | Process an RFID scan |
 | GET | `/api/access-logs` | Retrieve access history |
-| GET | `/api/access/latest` | Retrieve latest access attempt |
+| GET | `/api/access/latest` | Retrieve the latest access attempt |
 
-## Access Control Logic
+## How It Works
 
 1. The RFID simulator generates a card UID.
-2. The simulator sends the UID to the backend.
-3. The backend checks the card in the MySQL database.
-4. Authorized cards receive `GRANTED`.
-5. Disabled or unknown cards receive `DENIED`.
-6. Every valid scan attempt is stored in the access logs.
-7. The dashboard displays access statistics and history.
+2. The simulator sends the card information to the backend through an HTTP request.
+3. The backend checks the card against the MySQL database.
+4. Authorized cards receive an access status of `GRANTED`.
+5. Disabled or unknown cards receive an access status of `DENIED`.
+6. Valid scan attempts are stored in the access logs.
+7. The dashboard displays access statistics, card information, and access history.
 
 ## Future Improvements
 
-- Physical RFID reader integration.
+- Integration with a physical RFID reader.
 - ESP32-based access control hardware.
-- Door-lock and relay integration.
+- Electronic door-lock and relay integration.
 - Additional security and monitoring features.
 
 ## Author
@@ -171,7 +180,8 @@ http://localhost:3000
 
 IT Graduate — Embedded Systems
 
-GitHub: [0xoussema]
+GitHub: [@0xoussema](https://github.com/0xoussema)
 
+---
 
-*This project was developed as a software-based RFID access control and monitoring simulation.*
+*This project was developed as a software-based RFID access control and security monitoring simulation.*
